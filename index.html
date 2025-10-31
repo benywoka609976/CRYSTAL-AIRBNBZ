@@ -1,0 +1,2006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crystal's Airbnb - Premium Nairobi Accommodations</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Circular', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        :root {
+            --primary-color: #FF385C;
+            --secondary-color: #00A699;
+            --dark-color: #222222;
+            --light-color: #FFFFFF;
+            --gray-color: #717171;
+            --light-gray: #F7F7F7;
+            --transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --shadow: 0 2px 16px rgba(0, 0, 0, 0.12);
+            --border-radius: 12px;
+        }
+
+        body {
+            color: var(--dark-color);
+            background-color: var(--light-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            outline: none;
+            background: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: var(--light-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--primary-color);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+            margin-top: 70px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #e31c5f;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 56, 92, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--dark-color);
+            transform: translateY(-3px);
+        }
+
+        /* Categories Section */
+        .categories {
+            background: var(--light-gray);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .category-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .category-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .category-card:hover .category-img img {
+            transform: scale(1.1);
+        }
+
+        .category-content {
+            padding: 20px;
+        }
+
+        .category-content h3 {
+            margin-bottom: 10px;
+        }
+
+        /* Featured Listings */
+        .listings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .listing-card {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .listing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .listing-img {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .listing-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .listing-card:hover .listing-img img {
+            transform: scale(1.05);
+        }
+
+        .listing-price {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .listing-content {
+            padding: 20px;
+        }
+
+        .listing-title {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .listing-location {
+            color: var(--gray-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .listing-features {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: var(--gray-color);
+        }
+
+        .book-now-btn {
+            width: 100%;
+            background: var(--primary-color);
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .book-now-btn:hover {
+            background: #e31c5f;
+        }
+
+        /* Page Content */
+        .page-content {
+            margin-top: 100px;
+            min-height: calc(100vh - 300px);
+        }
+
+        /* About Page */
+        .about-section {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .about-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .about-content p {
+            margin-bottom: 20px;
+        }
+
+        /* Contact Page */
+        .contact-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .contact-form {
+            background: var(--light-gray);
+            padding: 30px;
+            border-radius: var(--border-radius);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(255, 56, 92, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Category Pages */
+        .category-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+            margin-top: 70px;
+        }
+
+        .category-header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .category-description {
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        /* Listing Detail Page */
+        .listing-detail {
+            margin-top: 100px;
+        }
+
+        .listing-gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(3, 200px);
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .gallery-item {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gallery-item:first-child {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .view-all-photos {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .listing-detail-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+
+        .listing-info h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .listing-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            color: var(--gray-color);
+        }
+
+        .listing-highlights {
+            margin-bottom: 30px;
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .highlight-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--light-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .booking-widget {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 100px;
+        }
+
+        .price-display {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .price-display span {
+            font-size: 1rem;
+            font-weight: normal;
+            color: var(--gray-color);
+        }
+
+        .date-selection {
+            margin-bottom: 20px;
+        }
+
+        .date-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .date-input {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .guests-selection {
+            margin-bottom: 20px;
+        }
+
+        .guests-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .booking-summary {
+            border-top: 1px solid #e0e0e0;
+            padding-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .summary-total {
+            border-top: 1px solid #e0e0e0;
+            padding-top: 10px;
+            margin-top: 10px;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 1001;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h2 {
+            font-size: 1.5rem;
+        }
+
+        .close-cart {
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .cart-item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-location {
+            color: var(--gray-color);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .remove-item {
+            color: var(--gray-color);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .remove-item:hover {
+            color: var(--primary-color);
+        }
+
+        .cart-footer {
+            padding: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: var(--secondary-color);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .checkout-btn:hover {
+            background: #008489;
+        }
+
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .cart-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            transition: var(--transition);
+        }
+
+        .footer-column a:hover {
+            color: var(--primary-color);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .categories-grid,
+            .listings-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .listing-detail-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .booking-widget {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: white;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+            }
+            
+            nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+            
+            .listing-gallery {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(5, 150px);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 250px;
+            }
+            
+            .categories-grid,
+            .listings-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-section,
+            .contact-section {
+                flex-direction: column;
+            }
+            
+            .listing-gallery {
+                grid-template-columns: 1fr;
+                grid-template-rows: repeat(10, 200px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo" data-page="index">Crystal's <span>Airbnb</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#" data-page="index">Home</a></li>
+                    <li><a href="#" data-page="categories">Categories</a></li>
+                    <li><a href="#" data-page="listings">All Listings</a></li>
+                    <li><a href="#" data-page="about">About</a></li>
+                    <li><a href="#" data-page="contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <div class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </div>
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area - Pages will be loaded here -->
+    <main id="main-content">
+        <!-- Home page will be loaded here by default -->
+    </main>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay"></div>
+    <div class="cart-sidebar">
+        <div class="cart-header">
+            <h2>Your Bookings</h2>
+            <span class="close-cart"><i class="fas fa-times"></i></span>
+        </div>
+        <div class="cart-items">
+            <!-- Cart items will be dynamically added here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span class="total-price">KSh 0</span>
+            </div>
+            <button class="checkout-btn">Complete Your Nairobi Stay</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Crystal's Airbnb</h3>
+                    <p>Your trusted Airbnb agent in Nairobi, Kenya. Providing premium accommodations with personalized service.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" data-page="index">Home</a></li>
+                        <li><a href="#" data-page="categories">Categories</a></li>
+                        <li><a href="#" data-page="listings">All Listings</a></li>
+                        <li><a href="#" data-page="about">About Crystal</a></li>
+                        <li><a href="#" data-page="contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Categories</h3>
+                    <ul>
+                        <li><a href="#" data-page="apartments">Apartments</a></li>
+                        <li><a href="#" data-page="houses">Houses</a></li>
+                        <li><a href="#" data-page="villas">Villas</a></li>
+                        <li><a href="#" data-page="cottages">Cottages</a></li>
+                        <li><a href="#" data-page="luxury-tents">Luxury Tents</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> 0740941872</li>
+                        <li><i class="fas fa-envelope"></i> crystal@nairobi-airbnb.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Crystal's Airbnb. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Font Awesome for Icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+    <script>
+        // Page Management System
+        class PageManager {
+            constructor() {
+                this.currentPage = 'index';
+                this.pages = {
+                    'index': this.homePage(),
+                    'categories': this.categoriesPage(),
+                    'apartments': this.apartmentsPage(),
+                    'houses': this.housesPage(),
+                    'villas': this.villasPage(),
+                    'cottages': this.cottagesPage(),
+                    'luxury-tents': this.luxuryTentsPage(),
+                    'listings': this.listingsPage(),
+                    'about': this.aboutPage(),
+                    'contact': this.contactPage(),
+                    'listing-detail': this.listingDetailPage()
+                };
+                
+                this.init();
+            }
+            
+            init() {
+                // Load home page by default
+                this.loadPage('index');
+                
+                // Handle navigation
+                document.querySelectorAll('a[data-page]').forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const page = e.target.getAttribute('data-page');
+                        this.loadPage(page);
+                        
+                        // Update URL without reloading
+                        window.history.pushState({page: page}, '', `#${page}`);
+                    });
+                });
+                
+                // Handle browser back/forward buttons
+                window.addEventListener('popstate', (e) => {
+                    if (e.state && e.state.page) {
+                        this.loadPage(e.state.page);
+                    } else {
+                        this.loadPage('index');
+                    }
+                });
+                
+                // Handle direct hash links
+                window.addEventListener('hashchange', () => {
+                    const page = window.location.hash.substring(1) || 'index';
+                    this.loadPage(page);
+                });
+            }
+            
+            loadPage(pageName) {
+                if (this.pages[pageName]) {
+                    document.getElementById('main-content').innerHTML = this.pages[pageName];
+                    this.currentPage = pageName;
+                    
+                    // Update active nav link
+                    document.querySelectorAll('nav a').forEach(link => {
+                        if (link.getAttribute('data-page') === pageName) {
+                            link.style.color = 'var(--primary-color)';
+                            link.style.fontWeight = '600';
+                        } else {
+                            link.style.color = '';
+                            link.style.fontWeight = '';
+                        }
+                    });
+                    
+                    // Re-initialize cart event listeners for new content
+                    if (window.cart) {
+                        window.cart.initEventListeners();
+                    }
+                    
+                    // Scroll to top
+                    window.scrollTo(0, 0);
+                }
+            }
+            
+            // Page Templates
+            homePage() {
+                return `
+                    <section class="hero">
+                        <div class="hero-content">
+                            <h1>Find Your Perfect Stay in Nairobi</h1>
+                            <p>Discover unique accommodations curated by Crystal, your trusted Airbnb agent in Kenya</p>
+                            <div class="hero-buttons">
+                                <a href="#" class="btn btn-primary" data-page="categories">Explore Properties</a>
+                                <a href="#" class="btn btn-secondary" data-page="about">Meet Crystal</a>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <section class="section categories">
+                        <div class="container">
+                            <h2 class="section-title">Browse By Category</h2>
+                            <div class="categories-grid">
+                                <div class="category-card" data-page="apartments">
+                                    <div class="category-img">
+                                        <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Apartments">
+                                    </div>
+                                    <div class="category-content">
+                                        <h3>Apartments</h3>
+                                        <p>Modern apartments in prime Nairobi locations</p>
+                                    </div>
+                                </div>
+                                <div class="category-card" data-page="houses">
+                                    <div class="category-img">
+                                        <img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Houses">
+                                    </div>
+                                    <div class="category-content">
+                                        <h3>Houses</h3>
+                                        <p>Spacious homes perfect for families and groups</p>
+                                    </div>
+                                </div>
+                                <div class="category-card" data-page="villas">
+                                    <div class="category-img">
+                                        <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Villas">
+                                    </div>
+                                    <div class="category-content">
+                                        <h3>Villas</h3>
+                                        <p>Luxury villas with premium amenities</p>
+                                    </div>
+                                </div>
+                                <div class="category-card" data-page="cottages">
+                                    <div class="category-img">
+                                        <img src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cottages">
+                                    </div>
+                                    <div class="category-content">
+                                        <h3>Cottages</h3>
+                                        <p>Cozy retreats in serene environments</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <section class="section">
+                        <div class="container">
+                            <h2 class="section-title">Featured Listings</h2>
+                            <div class="listings-grid">
+                                ${this.generateListingCards().slice(0, 4)}
+                            </div>
+                        </div>
+                    </section>
+                `;
+            }
+            
+            categoriesPage() {
+                return `
+                    <div class="page-content">
+                        <section class="section categories">
+                            <div class="container">
+                                <h1 class="section-title">Browse Accommodation Types</h1>
+                                <div class="categories-grid">
+                                    <div class="category-card" data-page="apartments">
+                                        <div class="category-img">
+                                            <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Apartments">
+                                        </div>
+                                        <div class="category-content">
+                                            <h3>Apartments</h3>
+                                            <p>Modern apartments in prime Nairobi locations</p>
+                                        </div>
+                                    </div>
+                                    <div class="category-card" data-page="houses">
+                                        <div class="category-img">
+                                            <img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Houses">
+                                        </div>
+                                        <div class="category-content">
+                                            <h3>Houses</h3>
+                                            <p>Spacious homes perfect for families and groups</p>
+                                        </div>
+                                    </div>
+                                    <div class="category-card" data-page="villas">
+                                        <div class="category-img">
+                                            <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Villas">
+                                        </div>
+                                        <div class="category-content">
+                                            <h3>Villas</h3>
+                                            <p>Luxury villas with premium amenities</p>
+                                        </div>
+                                    </div>
+                                    <div class="category-card" data-page="cottages">
+                                        <div class="category-img">
+                                            <img src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cottages">
+                                        </div>
+                                        <div class="category-content">
+                                            <h3>Cottages</h3>
+                                            <p>Cozy retreats in serene environments</p>
+                                        </div>
+                                    </div>
+                                    <div class="category-card" data-page="luxury-tents">
+                                        <div class="category-img">
+                                            <img src="https://images.unsplash.com/photo-1508873696983-2dfd5898f08b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Luxury Tents">
+                                        </div>
+                                        <div class="category-content">
+                                            <h3>Luxury Tents</h3>
+                                            <p>Glamping experiences in nature</p>
+                                        </div>
+                                    </div>
+                                    <div class="category-card" data-page="listings">
+                                        <div class="category-img">
+                                            <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="All Listings">
+                                        </div>
+                                        <div class="category-content">
+                                            <h3>All Listings</h3>
+                                            <p>Browse all available properties</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                `;
+            }
+            
+            apartmentsPage() {
+                return `
+                    <div class="page-content">
+                        <div class="category-header">
+                            <div class="container">
+                                <h1>Apartments in Nairobi</h1>
+                                <p class="category-description">Discover modern, fully-equipped apartments in the best neighborhoods of Nairobi. Perfect for business travelers, couples, and small families.</p>
+                            </div>
+                        </div>
+                        <section class="section">
+                            <div class="container">
+                                <div class="listings-grid">
+                                    ${this.generateListingCardsByCategory('apartment')}
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                `;
+            }
+            
+            housesPage() {
+                return `
+                    <div class="page-content">
+                        <div class="category-header">
+                            <div class="container">
+                                <h1>Houses in Nairobi</h1>
+                                <p class="category-description">Spacious homes with multiple bedrooms, perfect for families and groups. Enjoy privacy and comfort in these beautifully designed houses.</p>
+                            </div>
+                        </div>
+                        <section class="section">
+                            <div class="container">
+                                <div class="listings-grid">
+                                    ${this.generateListingCardsByCategory('house')}
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                `;
+            }
+            
+            villasPage() {
+                return `
+                    <div class="page-content">
+                        <div class="category-header">
+                            <div class="container">
+                                <h1>Villas in Nairobi</h1>
+                                <p class="category-description">Experience luxury living in these exquisite villas with premium amenities, private pools, and stunning views of Nairobi.</p>
+                            </div>
+                        </div>
+                        <section class="section">
+                            <div class="container">
+                                <div class="listings-grid">
+                                    ${this.generateListingCardsByCategory('villa')}
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                `;
+            }
+            
+            cottagesPage() {
+                return `
+                    <div class="page-content">
+                        <div class="category-header">
+                            <div class="container">
+                                <h1>Cottages in Nairobi</h1>
+                                <p class="category-description">Escape to these charming cottages nestled in serene environments, perfect for a peaceful retreat from the city.</p>
+                            </div>
+                        </div>
+                        <section class="section">
+                            <div class="container">
+                                <div class="listings-grid">
+                                    ${this.generateListingCardsByCategory('cottage')}
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                `;
+            }
+            
+            luxuryTentsPage() {
+                return `
+                    <div class="page-content">
+                        <div class="category-header">
+                            <div class="container">
+                                <h1>Luxury Tents in Nairobi</h1>
+                                <p class="category-description">Experience glamping at its finest with these luxury tents that combine outdoor adventure with premium comfort.</p>
+                            </div>
+                        </div>
+                        <section class="section">
+                            <div class="container">
+                                <div class="listings-grid">
+                                    ${this.generateListingCardsByCategory('luxury-tent')}
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                `;
+            }
+            
+            listingsPage() {
+                return `
+                    <div class="page-content">
+                        <div class="category-header">
+                            <div class="container">
+                                <h1>All Listings in Nairobi</h1>
+                                <p class="category-description">Browse our complete collection of premium accommodations in Nairobi, carefully curated by Crystal.</p>
+                            </div>
+                        </div>
+                        <section class="section">
+                            <div class="container">
+                                <div class="listings-grid">
+                                    ${this.generateListingCards()}
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                `;
+            }
+            
+            aboutPage() {
+                return `
+                    <div class="page-content">
+                        <section class="section">
+                            <div class="container">
+                                <div class="about-section">
+                                    <div class="about-image">
+                                        <img src="images/kitty.png" alt="Crystal">
+                                    </div>
+                                    <div class="about-content">
+                                        <h1>About Crystal</h1>
+                                        <p>Hello! I'm Crystal, your trusted Airbnb agent in Nairobi, Kenya. With over 5 years of experience in the hospitality industry, I specialize in helping guests find their perfect home away from home.</p>
+                                        <p>My mission is to provide exceptional service and ensure that every stay is memorable. I personally curate each listing to meet high standards of comfort, cleanliness, and style.</p>
+                                        <p>Whether you're visiting Nairobi for business or leisure, I'm here to help you find the ideal accommodation that fits your needs and budget. Feel free to reach out to me with any questions!</p>
+                                        <p>Contact me directly at <a href="tel:0740941872">0740941872</a> or via <a href="https://wa.me/254740941872">WhatsApp</a>.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                `;
+            }
+            
+            contactPage() {
+                return `
+                    <div class="page-content">
+                        <section class="section">
+                            <div class="container">
+                                <h1 class="section-title">Contact Crystal</h1>
+                                <div class="contact-section">
+                                    <div class="contact-info">
+                                        <h2>Get In Touch</h2>
+                                        <p>Have questions or need assistance? Don't hesitate to reach out. I'm here to help you find the perfect accommodation in Nairobi.</p>
+                                        <div class="contact-item">
+                                            <div class="contact-icon">
+                                                <i class="fas fa-phone"></i>
+                                            </div>
+                                            <div>
+                                                <h3>Phone</h3>
+                                                <p><a href="tel:0740941872">0740941872</a></p>
+                                            </div>
+                                        </div>
+                                        <div class="contact-item">
+                                            <div class="contact-icon">
+                                                <i class="fas fa-envelope"></i>
+                                            </div>
+                                            <div>
+                                                <h3>Email</h3>
+                                                <p><a href="mailto:crystal@nairobi-airbnb.com">crystal@nairobi-airbnb.com</a></p>
+                                            </div>
+                                        </div>
+                                        <div class="contact-item">
+                                            <div class="contact-icon">
+                                                <i class="fas fa-map-marker-alt"></i>
+                                            </div>
+                                            <div>
+                                                <h3>Location</h3>
+                                                <p>Nairobi, Kenya</p>
+                                            </div>
+                                        </div>
+                                        <div class="contact-item">
+                                            <div class="contact-icon">
+                                                <i class="fab fa-whatsapp"></i>
+                                            </div>
+                                            <div>
+                                                <h3>WhatsApp</h3>
+                                                <p><a href="https://wa.me/254740941872">Message me directly</a></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="contact-form">
+                                        <h2>Send a Message</h2>
+                                        <form id="contactForm">
+                                            <div class="form-group">
+                                                <label for="name">Name</label>
+                                                <input type="text" id="name" name="name" class="form-control" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="email">Email</label>
+                                                <input type="email" id="email" name="email" class="form-control" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="subject">Subject</label>
+                                                <input type="text" id="subject" name="subject" class="form-control" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="message">Message</label>
+                                                <textarea id="message" name="message" class="form-control" required></textarea>
+                                            </div>
+                                            <button type="submit" class="btn btn-primary">Send Message</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                `;
+            }
+            
+            listingDetailPage() {
+                return `
+                    <div class="page-content">
+                        <section class="section listing-detail">
+                            <div class="container">
+                                <div class="listing-gallery">
+                                    ${this.generateGalleryImages()}
+                                    <a href="#" class="view-all-photos">View all photos</a>
+                                </div>
+                                <div class="listing-detail-content">
+                                    <div class="listing-info">
+                                        <h1>Luxury Apartment in Westlands</h1>
+                                        <div class="listing-meta">
+                                            <span><i class="fas fa-star"></i> 4.89 · 127 reviews</span>
+                                            <span><i class="fas fa-map-marker-alt"></i> Westlands, Nairobi</span>
+                                            <span><i class="fas fa-user-friends"></i> 4 guests</span>
+                                        </div>
+                                        <div class="listing-highlights">
+                                            <div class="highlight-item">
+                                                <div class="highlight-icon">
+                                                    <i class="fas fa-home"></i>
+                                                </div>
+                                                <div>
+                                                    <h3>Entire apartment</h3>
+                                                    <p>You'll have the apartment to yourself</p>
+                                                </div>
+                                            </div>
+                                            <div class="highlight-item">
+                                                <div class="highlight-icon">
+                                                    <i class="fas fa-broom"></i>
+                                                </div>
+                                                <div>
+                                                    <h3>Enhanced clean</h3>
+                                                    <p>This host committed to Airbnb's enhanced cleaning process</p>
+                                                </div>
+                                            </div>
+                                            <div class="highlight-item">
+                                                <div class="highlight-icon">
+                                                    <i class="fas fa-map-marker-alt"></i>
+                                                </div>
+                                                <div>
+                                                    <h3>Great location</h3>
+                                                    <p>100% of recent guests gave the location a 5-star rating</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="listing-description">
+                                            <p>This luxurious apartment in Westlands offers a perfect blend of comfort and style. Located in a secure building with 24/7 security, it features modern amenities and is close to shopping malls, restaurants, and nightlife.</p>
+                                            <p>The apartment has two spacious bedrooms with comfortable queen-sized beds, two modern bathrooms, a fully equipped kitchen, and a cozy living area with a smart TV. High-speed WiFi is available throughout the property.</p>
+                                        </div>
+                                    </div>
+                                    <div class="booking-widget">
+                                        <div class="price-display">
+                                            KSh 8,500 <span>/ night</span>
+                                        </div>
+                                        <div class="date-selection">
+                                            <div class="date-inputs">
+                                                <input type="text" class="date-input" placeholder="Check-in" onfocus="(this.type='date')">
+                                                <input type="text" class="date-input" placeholder="Check-out" onfocus="(this.type='date')">
+                                            </div>
+                                        </div>
+                                        <div class="guests-selection">
+                                            <select class="guests-input">
+                                                <option value="1">1 guest</option>
+                                                <option value="2">2 guests</option>
+                                                <option value="3">3 guests</option>
+                                                <option value="4">4 guests</option>
+                                            </select>
+                                        </div>
+                                        <button class="book-now-btn" style="width: 100%; margin-bottom: 15px;">Book Now</button>
+                                        <div class="booking-summary">
+                                            <div class="summary-item">
+                                                <span>KSh 8,500 x 5 nights</span>
+                                                <span>KSh 42,500</span>
+                                            </div>
+                                            <div class="summary-item">
+                                                <span>Cleaning fee</span>
+                                                <span>KSh 1,500</span>
+                                            </div>
+                                            <div class="summary-item">
+                                                <span>Service fee</span>
+                                                <span>KSh 2,125</span>
+                                            </div>
+                                            <div class="summary-total">
+                                                <span>Total</span>
+                                                <span>KSh 46,125</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                `;
+            }
+            
+            // Helper methods to generate listing cards
+            generateListingCards() {
+                const listings = [
+                    { id: 1, title: "Luxury Apartment in Westlands", location: "Westlands", price: 8500, beds: 2, baths: 2, guests: 4, category: "apartment" },
+                    { id: 2, title: "Spacious Villa in Karen", location: "Karen", price: 12000, beds: 4, baths: 3, guests: 8, category: "villa" },
+                    { id: 3, title: "Cozy Studio in Kilimani", location: "Kilimani", price: 6500, beds: 1, baths: 1, guests: 2, category: "apartment" },
+                    { id: 4, title: "Executive Penthouse in Upper Hill", location: "Upper Hill", price: 15000, beds: 3, baths: 3, guests: 6, category: "apartment" },
+                    { id: 5, title: "Family Home in Runda", location: "Runda", price: 18000, beds: 5, baths: 4, guests: 10, category: "house" },
+                    { id: 6, title: "Modern Bungalow in Kileleshwa", location: "Kileleshwa", price: 10000, beds: 3, baths: 2, guests: 6, category: "house" },
+                    { id: 7, title: "Garden Cottage in Langata", location: "Langata", price: 7500, beds: 2, baths: 1, guests: 4, category: "cottage" },
+                    { id: 8, title: "Luxury Tent in Nairobi National Park", location: "Nairobi National Park", price: 9500, beds: 1, baths: 1, guests: 2, category: "luxury-tent" },
+                    { id: 9, title: "Lakeview Villa in Karen", location: "Karen", price: 22000, beds: 4, baths: 4, guests: 8, category: "villa" },
+                    { id: 10, title: "City View Apartment in CBD", location: "Nairobi CBD", price: 8000, beds: 2, baths: 2, guests: 4, category: "apartment" }
+                ];
+                
+                return listings.map(listing => `
+                    <div class="listing-card" data-id="${listing.id}" data-price="${listing.price}">
+                        <div class="listing-img">
+                            <img src="https://images.unsplash.com/photo-${Math.floor(100000 + Math.random() * 900000)}?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="${listing.title}">
+                            <div class="listing-price">KSh ${listing.price.toLocaleString()}/night</div>
+                        </div>
+                        <div class="listing-content">
+                            <h3 class="listing-title">${listing.title}</h3>
+                            <div class="listing-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>${listing.location}, Nairobi</span>
+                            </div>
+                            <div class="listing-features">
+                                <span><i class="fas fa-bed"></i> ${listing.beds} beds</span>
+                                <span><i class="fas fa-bath"></i> ${listing.baths} baths</span>
+                                <span><i class="fas fa-user-friends"></i> ${listing.guests} guests</span>
+                            </div>
+                            <button class="book-now-btn">Book Now</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            generateListingCardsByCategory(category) {
+                const listings = [
+                    { id: 1, title: "Luxury Apartment in Westlands", location: "Westlands", price: 8500, beds: 2, baths: 2, guests: 4, category: "apartment" },
+                    { id: 2, title: "Spacious Villa in Karen", location: "Karen", price: 12000, beds: 4, baths: 3, guests: 8, category: "villa" },
+                    { id: 3, title: "Cozy Studio in Kilimani", location: "Kilimani", price: 6500, beds: 1, baths: 1, guests: 2, category: "apartment" },
+                    { id: 4, title: "Executive Penthouse in Upper Hill", location: "Upper Hill", price: 15000, beds: 3, baths: 3, guests: 6, category: "apartment" },
+                    { id: 5, title: "Family Home in Runda", location: "Runda", price: 18000, beds: 5, baths: 4, guests: 10, category: "house" },
+                    { id: 6, title: "Modern Bungalow in Kileleshwa", location: "Kileleshwa", price: 10000, beds: 3, baths: 2, guests: 6, category: "house" },
+                    { id: 7, title: "Garden Cottage in Langata", location: "Langata", price: 7500, beds: 2, baths: 1, guests: 4, category: "cottage" },
+                    { id: 8, title: "Luxury Tent in Nairobi National Park", location: "Nairobi National Park", price: 9500, beds: 1, baths: 1, guests: 2, category: "luxury-tent" },
+                    { id: 9, title: "Lakeview Villa in Karen", location: "Karen", price: 22000, beds: 4, baths: 4, guests: 8, category: "villa" },
+                    { id: 10, title: "City View Apartment in CBD", location: "Nairobi CBD", price: 8000, beds: 2, baths: 2, guests: 4, category: "apartment" }
+                ];
+                
+                const filteredListings = listings.filter(listing => listing.category === category);
+                
+                return filteredListings.map(listing => `
+                    <div class="listing-card" data-id="${listing.id}" data-price="${listing.price}">
+                        <div class="listing-img">
+                            <img src="https://images.unsplash.com/photo-${Math.floor(100000 + Math.random() * 900000)}?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="${listing.title}">
+                            <div class="listing-price">KSh ${listing.price.toLocaleString()}/night</div>
+                        </div>
+                        <div class="listing-content">
+                            <h3 class="listing-title">${listing.title}</h3>
+                            <div class="listing-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>${listing.location}, Nairobi</span>
+                            </div>
+                            <div class="listing-features">
+                                <span><i class="fas fa-bed"></i> ${listing.beds} beds</span>
+                                <span><i class="fas fa-bath"></i> ${listing.baths} baths</span>
+                                <span><i class="fas fa-user-friends"></i> ${listing.guests} guests</span>
+                            </div>
+                            <button class="book-now-btn">Book Now</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            generateGalleryImages() {
+                let galleryHTML = '';
+                for (let i = 1; i <= 10; i++) {
+                    galleryHTML += `
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-${Math.floor(100000 + Math.random() * 900000)}?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Property photo ${i}">
+                        </div>
+                    `;
+                }
+                return galleryHTML;
+            }
+        }
+
+        // Cart Management System
+        class Cart {
+            constructor() {
+                this.items = JSON.parse(localStorage.getItem('cart')) || [];
+                this.updateCartCount();
+                this.initEventListeners();
+            }
+
+            initEventListeners() {
+                // Book Now buttons - using event delegation for dynamic content
+                document.addEventListener('click', (e) => {
+                    if (e.target && e.target.classList.contains('book-now-btn')) {
+                        const listingCard = e.target.closest('.listing-card');
+                        if (listingCard) {
+                            this.addItem(
+                                listingCard.dataset.id,
+                                listingCard.querySelector('.listing-title').textContent,
+                                listingCard.querySelector('.listing-location span').textContent,
+                                listingCard.dataset.price,
+                                listingCard.querySelector('.listing-img img').src
+                            );
+                        }
+                    }
+                });
+
+                // Cart icon toggle
+                document.querySelector('.cart-icon').addEventListener('click', () => {
+                    this.toggleCart();
+                });
+
+                // Close cart
+                document.querySelector('.close-cart').addEventListener('click', () => {
+                    this.toggleCart();
+                });
+
+                // Overlay close
+                document.querySelector('.cart-overlay').addEventListener('click', () => {
+                    this.toggleCart();
+                });
+
+                // Checkout button
+                document.querySelector('.checkout-btn').addEventListener('click', () => {
+                    this.checkout();
+                });
+                
+                // Category card navigation
+                document.addEventListener('click', (e) => {
+                    if (e.target.closest('.category-card')) {
+                        const categoryCard = e.target.closest('.category-card');
+                        if (categoryCard.dataset.page) {
+                            e.preventDefault();
+                            pageManager.loadPage(categoryCard.dataset.page);
+                        }
+                    }
+                });
+            }
+
+            addItem(id, title, location, price, image) {
+                // Check if item already exists
+                const existingItem = this.items.find(item => item.id === id);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    this.items.push({
+                        id,
+                        title,
+                        location,
+                        price: parseInt(price),
+                        image,
+                        quantity: 1
+                    });
+                }
+
+                this.save();
+                this.updateCartDisplay();
+                this.showAddedNotification(title);
+            }
+
+            removeItem(id) {
+                this.items = this.items.filter(item => item.id !== id);
+                this.save();
+                this.updateCartDisplay();
+            }
+
+            updateQuantity(id, quantity) {
+                const item = this.items.find(item => item.id === id);
+                if (item) {
+                    item.quantity = quantity;
+                    if (item.quantity <= 0) {
+                        this.removeItem(id);
+                    } else {
+                        this.save();
+                        this.updateCartDisplay();
+                    }
+                }
+            }
+
+            getTotal() {
+                return this.items.reduce((total, item) => total + (item.price * item.quantity), 0);
+            }
+
+            save() {
+                localStorage.setItem('cart', JSON.stringify(this.items));
+                this.updateCartCount();
+            }
+
+            updateCartCount() {
+                const count = this.items.reduce((total, item) => total + item.quantity, 0);
+                document.querySelector('.cart-count').textContent = count;
+            }
+
+            updateCartDisplay() {
+                const cartItems = document.querySelector('.cart-items');
+                const totalPrice = document.querySelector('.total-price');
+                
+                if (this.items.length === 0) {
+                    cartItems.innerHTML = '<p class="empty-cart">Your cart is empty</p>';
+                    totalPrice.textContent = 'KSh 0';
+                    return;
+                }
+
+                cartItems.innerHTML = this.items.map(item => `
+                    <div class="cart-item">
+                        <div class="cart-item-img">
+                            <img src="${item.image}" alt="${item.title}">
+                        </div>
+                        <div class="cart-item-details">
+                            <h4 class="cart-item-title">${item.title}</h4>
+                            <p class="cart-item-location">${item.location}</p>
+                            <p class="cart-item-price">KSh ${item.price.toLocaleString()}/night</p>
+                            <div class="quantity-controls">
+                                <button class="decrease-quantity" data-id="${item.id}">-</button>
+                                <span class="quantity">${item.quantity}</span>
+                                <button class="increase-quantity" data-id="${item.id}">+</button>
+                            </div>
+                        </div>
+                        <div class="remove-item" data-id="${item.id}">
+                            <i class="fas fa-trash"></i>
+                        </div>
+                    </div>
+                `).join('');
+
+                // Add event listeners for quantity controls and remove buttons
+                document.querySelectorAll('.decrease-quantity').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const id = e.target.dataset.id;
+                        const item = this.items.find(item => item.id === id);
+                        if (item) {
+                            this.updateQuantity(id, item.quantity - 1);
+                        }
+                    });
+                });
+
+                document.querySelectorAll('.increase-quantity').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const id = e.target.dataset.id;
+                        const item = this.items.find(item => item.id === id);
+                        if (item) {
+                            this.updateQuantity(id, item.quantity + 1);
+                        }
+                    });
+                });
+
+                document.querySelectorAll('.remove-item').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const id = e.target.closest('.remove-item').dataset.id;
+                        this.removeItem(id);
+                    });
+                });
+
+                totalPrice.textContent = `KSh ${this.getTotal().toLocaleString()}`;
+            }
+
+            toggleCart() {
+                document.querySelector('.cart-sidebar').classList.toggle('active');
+                document.querySelector('.cart-overlay').classList.toggle('active');
+                this.updateCartDisplay();
+            }
+
+            showAddedNotification(title) {
+                // Create notification element
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 100px;
+                    right: 20px;
+                    background: var(--secondary-color);
+                    color: white;
+                    padding: 15px 20px;
+                    border-radius: 8px;
+                    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+                    z-index: 1002;
+                    transform: translateX(120%);
+                    transition: transform 0.3s ease;
+                    max-width: 300px;
+                `;
+                notification.innerHTML = `
+                    <p><i class="fas fa-check-circle"></i> Added "${title}" to your bookings</p>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Animate in
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(0)';
+                }, 10);
+                
+                // Animate out and remove
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(120%)';
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 300);
+                }, 3000);
+            }
+
+            checkout() {
+                if (this.items.length === 0) {
+                    alert('Your cart is empty. Please add some properties to book.');
+                    return;
+                }
+
+                // Format message for WhatsApp
+                let message = "Hello Crystal! I'd like to book the following properties:\n\n";
+                
+                this.items.forEach(item => {
+                    message += `• ${item.title} (${item.location}) - ${item.quantity} night(s) - KSh ${(item.price * item.quantity).toLocaleString()}\n`;
+                });
+                
+                message += `\nTotal: KSh ${this.getTotal().toLocaleString()}\n\n`;
+                message += "Please confirm availability and provide booking details.";
+
+                // Encode message for URL
+                const encodedMessage = encodeURIComponent(message);
+                
+                // Open WhatsApp with pre-filled message
+                window.open(`https://wa.me/254740941872?text=${encodedMessage}`, '_blank');
+                
+                // Clear cart after checkout
+                this.items = [];
+                this.save();
+                this.updateCartDisplay();
+                this.toggleCart();
+            }
+        }
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            const pageManager = new PageManager();
+            window.pageManager = pageManager;
+            
+            const cart = new Cart();
+            window.cart = cart;
+            
+            // Mobile menu toggle
+            document.querySelector('.menu-toggle').addEventListener('click', () => {
+                document.querySelector('nav').classList.toggle('active');
+            });
+
+            // Header scroll effect
+            window.addEventListener('scroll', () => {
+                const header = document.querySelector('header');
+                if (window.scrollY > 100) {
+                    header.style.background = 'rgba(255, 255, 255, 0.95)';
+                    header.style.backdropFilter = 'blur(10px)';
+                } else {
+                    header.style.background = 'var(--light-color)';
+                    header.style.backdropFilter = 'none';
+                }
+            });
+
+            // Contact form submission
+            document.addEventListener('submit', (e) => {
+                if (e.target && e.target.id === 'contactForm') {
+                    e.preventDefault();
+                    const name = document.getElementById('name').value;
+                    const message = document.getElementById('message').value;
+                    const subject = document.getElementById('subject').value;
+
+                    const whatsappMessage = `Hello Crystal, I am ${name}. ${message} (Subject: ${subject})`;
+                    const encodedMessage = encodeURIComponent(whatsappMessage);
+                    window.open(`https://wa.me/254740941872?text=${encodedMessage}`, '_blank');
+                    
+                    // Reset form
+                    e.target.reset();
+                    
+                    // Show success message
+                    alert('Thank you for your message! You will be redirected to WhatsApp to complete your inquiry.');
+                }
+            });
+        });
+
+        // Performance optimization: Lazy loading for images
+        document.addEventListener('DOMContentLoaded', function() {
+            const lazyImages = [].slice.call(document.querySelectorAll('img.lazy'));
+            
+            if ('IntersectionObserver' in window) {
+                let lazyImageObserver = new IntersectionObserver(function(entries, observer) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            let lazyImage = entry.target;
+                            lazyImage.src = lazyImage.dataset.src;
+                            lazyImage.classList.remove('lazy');
+                            lazyImageObserver.unobserve(lazyImage);
+                        }
+                    });
+                });
+                
+                lazyImages.forEach(function(lazyImage) {
+                    lazyImageObserver.observe(lazyImage);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
